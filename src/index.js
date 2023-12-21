@@ -1,11 +1,35 @@
 const express = require ("express")
 const app = express()
 const path = require ("path")
-const hbs = require ("hbs")
-const collection = require("./mongodb")
+//const hbs = require ("hbs")
+//const collection = require("./mongodb")
 const cors = require ("cors")
 const multer = require("multer")
+const mongoose = require("mongoose")
+const dotenv = require("dotenv")
+const userRoute = require("d:/login_/routes/user")
+const authRoute = require("d:/login_/routes/auth")
 
+dotenv.config();
+
+
+//lama_dev(
+async function main(){
+  await mongoose.connect(process.env.MONGO_URL)
+  console.log("DB connection success")
+  // .then(()=> console.log("DB connection is successfull"))
+  // .catch((err)=>{
+    // console.log("error");
+  // });
+}
+// main()
+app.use(express.json());  //allows you to use the json 
+app.use("/api/users", userRoute);
+app.use("/api/auth",authRoute);
+
+
+
+//login and auth
 
 const templatePath = path.join(__dirname,'../templates')
 
@@ -82,4 +106,5 @@ app.post("/upload", upload.single('profile'), (req, res) => {
 
 app.listen(4000,()=>{
     console.log("port connected");
+    console.log("backend server is running");
 })
