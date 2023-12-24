@@ -3,14 +3,15 @@ const User = require("../models/Users");
 const dotenv = require("dotenv");
 const CryptoJS = require("crypto-js");
 const jwt = require("jsonwebtoken");
-const mongoose = require("mongoose")
+const mongoose = require("mongoose");
 
 dotenv.config();
 async function ensureConnection() {
-    if (!mongoose.connection.readyState) {
-        await mongoose.connect(process.env.MONGO_URL);
-    }
+  if (!mongoose.connection.readyState) {
+      await mongoose.connect(process.env.MONGO_URL);
   }
+}
+
 //register
 router.post("/register", async (req, res) => {
   //   try {
@@ -20,11 +21,6 @@ router.post("/register", async (req, res) => {
   //   }
 
   try {
-    // await mongoose.connect(process.env.MONGO_URL);
-    // console.log("DB connection is successful");
-
-    ensureConnection();
-    // console.log("running");
     const newUser = new User({
       username: req.body.username,
       email: req.body.email,
@@ -37,7 +33,7 @@ router.post("/register", async (req, res) => {
     const savedUser = await newUser.save();
     res.status(201).json(savedUser);
   } catch (err) {
-    console.log(err)
+    console.log(err);
     // res.status(500).json(err);
   }
 });
@@ -46,17 +42,20 @@ router.post("/register", async (req, res) => {
 
 router.post("/login", async (req, res) => {
   try {
+
+    ensureConnection();
     const user = await User.findOne({ username: req.body.username });
     !user && res.status(401).json("wrong credentials !");
-
+    console.log(user)
     const hashedPassword = CryptoJS.AES.decrypt(
       user.password,
       process.env.PASS_SEC
     );
+    console.log(hashedPassword);
     const Origipassword = hashedPassword.toString(CryptoJS.enc.Utf8);
 
     Origipassword !== req.body.password &&
-      res.status(401).json("wrong credentials !");
+      res.status(401).json("wrong password!");
 
     const accessToken = jwt.sign(
       {
