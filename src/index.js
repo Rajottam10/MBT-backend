@@ -1,8 +1,6 @@
 const express = require("express");
 const app = express();
 const path = require("path");
-//const hbs = require ("hbs")
-//const collection = require("./mongodb")
 const cors = require("cors");
 const multer = require("multer");
 const mongoose = require("mongoose");
@@ -19,7 +17,7 @@ mongoose
     console.log(err);
   });
 
-letCors = { origin: ["http://localhost:3000"] };
+letCors = { origin: ["http://localhost:3000"] }; //allowing cors to access the port 3000
 app.use(cors(letCors));
 app.use(express.json()); //allows you to use the json
 
@@ -52,6 +50,7 @@ app.use("/profile", express.static("upload/images"));
 app.post("/upload", upload.single("profile"), (req, res) => {
   console.log("hello running");
   const profilee = `http://localhost:4000/profile/${req?.file?.filename}`;
+  console.log("running too");
   res.json({
     success: 1,
     profile_url: profilee,
