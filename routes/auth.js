@@ -44,9 +44,9 @@ router.post("/login", async (req, res) => {
   try {
 
     ensureConnection();
-    const user = await User.findOne({ username: req.body.username });
+    const user = await User.findOne({ email: req.body.email });
     !user && res.status(401).json("wrong credentials !");
-    console.log(user)
+    //console.log(user)
     const hashedPassword = CryptoJS.AES.decrypt(
       user.password,
       process.env.PASS_SEC
@@ -55,7 +55,7 @@ router.post("/login", async (req, res) => {
     const Origipassword = hashedPassword.toString(CryptoJS.enc.Utf8);
 
     Origipassword !== req.body.password &&
-      res.status(401).json("wrong password!");
+      res.status(402).json("wrong password!");
 
     const accessToken = jwt.sign(
       {

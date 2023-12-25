@@ -7,6 +7,7 @@ const mongoose = require("mongoose");
 const dotenv = require("dotenv");
 const userRoute = require("../routes/user");
 const authRoute = require("../routes/auth");
+const Image = require("../models/image");
 
 dotenv.config();
 
@@ -42,19 +43,29 @@ const upload = multer({
   limits: {
     fileSize: 10 * 1024 * 1024,
   },
-  dest: "./upload/images",
+ // dest: "./upload/images",
 });
 
 app.use("/profile", express.static("upload/images"));
-
-app.post("/upload", upload.single("profile"), (req, res) => {
-  console.log("hello running");
+app.post("/upload", upload.single("profile"), async (req, res) => {
   const profilee = `http://localhost:4000/profile/${req?.file?.filename}`;
-  console.log("running too");
-  res.json({
-    success: 1,
-    profile_url: profilee,
-  });
+  //saving image to the database
+  try{
+    const image = new Image ({
+      filename: req.file.filename,
+      path: profilee,
+    });
+    await image.save();
+    res.json({
+      success: 1,
+      profile_url: profilee,
+    });
+  }catch(error){
+    console.log("error saving image to database",error);
+    return res.status(500).json({success: 0, error: "Database error"})
+  }
+  
+
 });
 
 app.listen(4000, () => {
