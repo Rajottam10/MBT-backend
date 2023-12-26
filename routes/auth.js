@@ -14,12 +14,6 @@ async function ensureConnection() {
 
 //register
 router.post("/register", async (req, res) => {
-  //   try {
-  //     res.status(200).json({ message: "registration is successfull" });
-  //   } catch (error) {
-  //     res.status(500).json({ message: "unsuccessfull registration" });
-  //   }
-
   try {
     const newUser = new User({
       username: req.body.username,
