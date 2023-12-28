@@ -24,7 +24,7 @@ const verifyTokenAndAuthorization = (req, res, next) => {
     });
 };
 
-const verifyTokenAndAdmin = (req, res, next) => {
+    const verifyTokenAndAdmin = (req, res, next) => {
     verifyToken(req, res, () => {
         if (req.user.id === req.params.id || req.user.isAdmin) {
             next();
@@ -33,8 +33,6 @@ const verifyTokenAndAdmin = (req, res, next) => {
         }
     });
 };
-
-
 
 module.exports = {
     verifyToken,
