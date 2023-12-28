@@ -40,7 +40,8 @@ const storage = multer.diskStorage({
 });
 
 //File filter function
-const fileFilter = (req, file, cb) => {
+
+  const fileFilter = (req, file, cb) => {
   const allowedFileTypes = /jpeg|jpg|png/;
   const extname = allowedFileTypes.test(path.extname(file.originalname).toLowerCase());
   const mimetype = allowedFileTypes.test(file.mimetype);
@@ -58,6 +59,7 @@ const upload = multer({
     fileSize: 10 * 1024 * 1024,
   },
  // dest: "./upload/images",
+ fileFilter: fileFilter,
 });
 
 app.use("/profile", express.static("upload/images"));
