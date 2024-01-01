@@ -26,6 +26,7 @@ app.use("/api/users", userRoute);
 app.use("/api/auth", authRoute);
 
 // Storage engine
+
 const storage = multer.diskStorage({
   destination: "./upload/images",
   filename: (req, file, cb) => {
@@ -38,18 +39,35 @@ const storage = multer.diskStorage({
   },
 });
 
+//File filter function
+
+  const fileFilter = (req, file, cb) => {
+  const allowedFileTypes = /jpeg|jpg|png/;
+  const extname = allowedFileTypes.test(path.extname(file.originalname).toLowerCase());
+  const mimetype = allowedFileTypes.test(file.mimetype);
+
+  if (extname && mimetype) {
+    return cb(null, true);
+  } else {
+    cb("Error: Only images are allowed!");
+  }
+};
+
 const upload = multer({
   storage: storage,
   limits: {
     fileSize: 10 * 1024 * 1024,
   },
  // dest: "./upload/images",
+ fileFilter: fileFilter,
 });
 
 app.use("/profile", express.static("upload/images"));
 app.post("/upload", upload.single("profile"), async (req, res) => {
   const profilee = `http://localhost:4000/profile/${req?.file?.filename}`;
+  
   //saving image to the database
+  
   try{
     const image = new Image ({
       filename: req.file.filename,
@@ -64,8 +82,6 @@ app.post("/upload", upload.single("profile"), async (req, res) => {
     console.log("error saving image to database",error);
     return res.status(500).json({success: 0, error: "Database error"})
   }
-  
-
 });
 
 app.listen(4000, () => {
