@@ -64,7 +64,7 @@ const upload = multer({
 
 app.use("/profile", express.static("upload/images"));
 app.post("/upload", upload.single("profile"), async (req, res) => {
-  const profilee = `http://localhost:4000/profile/${req?.file?.filename}`;
+  const profilee = `http://localhost:8080/profile/${req?.file?.filename}`;
   
   //saving image to the database
   
