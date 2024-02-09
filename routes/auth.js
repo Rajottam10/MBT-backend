@@ -48,9 +48,13 @@ router.post("/login", async (req, res) => {
     console.log(hashedPassword);
     const Origipassword = hashedPassword.toString(CryptoJS.enc.Utf8);
 
+<<<<<<< HEAD
     // Origipassword !== req.body.password &&
     //   res.status(402).json("wrong password!");
     if(Origipassword !==req.body.password){
+=======
+     if(Origipassword !==req.body.password){
+>>>>>>> c77f3f933656f4fc07d21abddff58007c13b0ef5
       return res.status(402).json("wrong password!") ;
 
     } 
