@@ -48,8 +48,11 @@ router.post("/login", async (req, res) => {
     console.log(hashedPassword);
     const Origipassword = hashedPassword.toString(CryptoJS.enc.Utf8);
 
-    Origipassword !== req.body.password &&
-      res.status(402).json("wrong password!");
+     if(Origipassword !==req.body.password){
+      return res.status(402).json("wrong password!") ;
+
+    } 
+
 
     const accessToken = jwt.sign(
       {
